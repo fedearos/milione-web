@@ -55,8 +55,8 @@ export default async function HomePage() {
 
       {/* 2. BLOQUE INTRODUCTORIO (Fotos desde fotosContenido?seccion=tradicion) */}
       <section className="py-20 px-6 max-w-7xl mx-auto w-full border-b border-(--gold)/10">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div>
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div className="lg:col-span-5">
             <span className="text-(--gold) text-xs tracking-[0.2em] uppercase block mb-3 font-semibold">
               Tradición Chacabuquense
             </span>
@@ -67,63 +67,65 @@ export default async function HomePage() {
               &ldquo;Desde 1984, venimos seleccionando los mejores ingredientes y supervisando cada receta. Porque el verdadero sabor de Chacabuco se mantiene vivo todos los días.&rdquo;
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {fotosTradicion.length >= 2 ? (
-              fotosTradicion.slice(0, 2).map((foto, idx) => (
-                <div 
-                  key={foto.id || idx} 
-                  className={`relative overflow-hidden border border-(--gold)/20 rounded-sm bg-(--wine)/30 ${idx === 1 ? 'aspect-3/4 translate-y-6' : 'aspect-square'}`}
-                >
-                  <img src={foto.url} alt={foto.title || 'Tradición Milione'} className="w-full h-full object-cover" />
-                  {foto.title && (
-                    <span className="absolute bottom-2 left-2 right-2 text-[10px] bg-black/60 text-(--cream) p-1 text-center font-serif">
-                      {foto.title}
-                    </span>
-                  )}
-                </div>
-              ))
-            ) : (
-              <>
-                <div className="aspect-square bg-(--wine)/30 border border-(--gold)/20 flex items-center justify-center text-(--gold)/60 text-xs text-center p-4">
-                  [Foto: Marcelo trabajando]
-                </div>
-                <div className="aspect-3/4 bg-(--wine)/30 border border-(--gold)/20 flex items-center justify-center text-(--gold)/60 text-xs text-center p-4 translate-y-6">
-                  [Foto: Secadero de fiambres]
-                </div>
-              </>
-            )}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6">
+            {fotosTradicion.slice(0, 3).map((foto, idx) => (
+              <div 
+                key={foto.id || idx} 
+                className={`relative overflow-hidden border border-(--gold)/20 rounded-sm bg-(--wine)/30 aspect-3/4 ${
+                  idx === 1 ? 'sm:translate-y-6' : idx === 2 ? 'sm:translate-y-3' : ''
+                }`}
+              >
+                <img src={foto.url} alt={foto.title || 'Tradición Milione'} className="w-full h-full object-cover" />
+                {foto.title && (
+                  <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/45 to-transparent pt-8 pb-2.5 px-3 text-xs text-(--cream) text-center font-serif">
+                    {foto.title}
+                  </span>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 3. NOSOTROS / HISTORIA (Fotos desde fotosContenido?seccion=historia) */}
       <section id="nosotros" className="py-24 px-6 max-w-7xl mx-auto w-full">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div>
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-6">
             <h2 className="font-serif text-4xl mb-6 text-(--gold)">Nuestra Historia</h2>
             <p className="text-(--text-soft) text-lg mb-4 leading-relaxed">
-              En Chacinados Milione, respetamos los tiempos y procesos que heredamos. Cada producto que sale de nuestra fábrica en Chacabuco lleva consigo la dedicación de un trabajo hecho a mano.
+              Todo comenzó a pulmón en 1984 en la esquina de Alberdi y Santa Fe, cuando Marcelo Milione elaboró sus primeras tandas artesanales. Con los años, el boca a boca y el compromiso con el oficio nos trajeron a nuestra actual casa de Zapiola y Santa Fe, consolidando una tradición nacida del trabajo genuino en Chacabuco.
+            </p>
+            <p className="text-(--text-soft) text-lg mb-4 leading-relaxed">
+              Hoy, junto a nuestro equipo de trabajo, supervisamos cada corte y cada receta hecha a mano. Nuestro secadero mantiene las condiciones exactas para acompañar los tiempos naturales de estacionamiento, garantizando ese sabor auténtico e inconfundible que nos caracteriza.
             </p>
             <p className="text-(--text-soft) text-lg leading-relaxed">
-              Nuestro secadero mantiene las condiciones exactas para garantizar el sabor único que nos caracteriza. No apuramos la naturaleza, la acompañamos.
+              Con cuatro décadas de trayectoria, seguimos eligiendo los mejores ingredientes todos los días para llevar desde nuestra fábrica a tu mesa el verdadero sabor de nuestra ciudad.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {fotosHistoria.length >= 2 ? (
-              fotosHistoria.slice(0, 2).map((foto, idx) => (
-                <div 
-                  key={foto.id || idx} 
-                  className={`relative overflow-hidden border border-(--gold)/20 rounded-sm bg-(--wine)/30 ${idx === 1 ? 'aspect-3/4 translate-y-8' : 'aspect-square'}`}
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4 pb-6">
+            {fotosHistoria.slice(0, 4).map((foto, idx) => {
+              const positionClasses: Record<number, string> = {
+                0: 'object-[75%_25%]', // Marcelo en secadero: muestra cara y piezas
+                1: 'object-[35%_20%]', // Mostrador: encuadre limpio del rostro
+                2: 'object-[60%_30%]', // Sierra de corte: sube para que entre la cara
+                3: 'object-[70%_25%]', // Etiquetado: mantiene rostro y embutidos
+              }
+
+              return (
+                <div
+                  key={foto.id || idx}
+                  className={`relative overflow-hidden border border-(--gold)/20 rounded-sm bg-(--wine)/30 ${
+                    idx % 2 === 1 ? 'aspect-3/4 translate-y-6' : 'aspect-square'
+                  }`}
                 >
-                  <img src={foto.url} alt={foto.title || 'Historia Milione'} className="w-full h-full object-cover" />
+                  <img
+                    src={foto.url}
+                    alt={foto.title || 'Historia Milione'}
+                    className={`w-full h-full object-cover ${positionClasses[idx] ?? 'object-center'}`}
+                  />
                 </div>
-              ))
-            ) : (
-              <>
-                <div className="aspect-square bg-(--wine)/30 border border-(--gold)/20 flex items-center justify-center text-(--gold)/50 text-sm">Foto Historia 1</div>
-                <div className="aspect-3/4 bg-(--wine)/30 border border-(--gold)/20 flex items-center justify-center text-(--gold)/50 text-sm translate-y-8">Foto Historia 2</div>
-              </>
-            )}
+              )
+            })}
           </div>
         </div>
       </section>
