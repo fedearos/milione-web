@@ -1,5 +1,6 @@
 import { MapPin, Phone, Clock } from 'lucide-react'
 import { getProductsFromSheets, getContentImagesBySection } from '@/lib/sheets'
+import { TrackedLink } from '@/components/TrackedLink'
 
 const heroImage = '/images/hero.webp'
 
@@ -9,13 +10,6 @@ export default async function HomePage() {
     getContentImagesBySection('tradicion'),
     getContentImagesBySection('historia'),
   ])
-
-  const historiaPositionClasses: Record<number, string> = {
-    0: 'object-[75%_25%]',
-    1: 'object-[35%_20%]',
-    2: 'object-[25%_15%]',
-    3: 'object-[70%_25%]',
-  }
 
   return (
     <div className="flex flex-col w-full">
@@ -73,20 +67,22 @@ export default async function HomePage() {
               &ldquo;Desde 1984, venimos seleccionando los mejores ingredientes y supervisando cada receta. Porque el verdadero sabor de Chacabuco se mantiene vivo todos los días.&rdquo;
             </p>
           </div>
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6">
-            {fotosTradicion.slice(0, 3).map((foto, idx) => (
-              <div 
+          <div className="lg:col-span-6 lg:col-start-7 grid grid-cols-2 gap-4 pb-8">
+            {fotosTradicion.slice(0, 4).map((foto, idx) => (
+              <div
                 key={foto.id || idx}
                 data-protect-img
-                className={`relative overflow-hidden border border-(--gold)/20 rounded-sm bg-(--wine)/30 aspect-3/4 select-none ${
-                  idx === 1 ? 'sm:translate-y-6' : idx === 2 ? 'sm:translate-y-3' : ''
+                className={`relative overflow-hidden border border-(--gold)/20 rounded-sm bg-(--wine)/30 aspect-square select-none ${
+                  idx % 2 === 1 ? 'sm:translate-y-6' : ''
                 }`}
               >
                 <img
                   src={foto.url}
                   alt={foto.title || 'Tradición Milione'}
                   draggable={false}
-                  className="w-full h-full object-cover pointer-events-none select-none"
+                  className={`w-full h-full object-cover pointer-events-none select-none ${
+                    foto.id === 'tra-4' ? 'object-[25%_25%]' : 'object-center'
+                  }`}
                 />
                 {foto.title && (
                   <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/45 to-transparent pt-8 pb-2.5 px-3 text-xs text-(--cream) text-center font-serif pointer-events-none">
@@ -95,7 +91,7 @@ export default async function HomePage() {
                 )}
               </div>
             ))}
-          </div>
+          </div>       
         </div>
       </section>
 
@@ -114,25 +110,34 @@ export default async function HomePage() {
               Con cuatro décadas de trayectoria, seguimos eligiendo los mejores ingredientes todos los días para llevar desde nuestra fábrica a tu mesa el verdadero sabor de nuestra ciudad.
             </p>
           </div>
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4 pb-6">
-            {fotosHistoria.slice(0, 4).map((foto, idx) => (
-              <div 
-                key={foto.id || idx}
-                data-protect-img
-                className={`relative overflow-hidden border border-(--gold)/20 rounded-sm bg-(--wine)/30 select-none ${
-                  idx % 2 === 1 ? 'aspect-3/4 translate-y-6' : 'aspect-square'
-                }`}
-              >
-                <img
-                  src={foto.url}
-                  alt={foto.title || 'Historia Milione'}
-                  draggable={false}
-                  className={`w-full h-full object-cover pointer-events-none select-none ${
-                    historiaPositionClasses[idx] ?? 'object-center'
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4 pb-8">
+            {fotosHistoria.slice(0, 4).map((foto, idx) => {
+              const historiaPositionClasses: Record<number, string> = {
+                0: 'object-[75%_25%]', // Marcelo en secadero
+                1: 'object-[35%_20%]', // Atención en el local
+                2: 'object-[30%_25%]', // Sierra de corte: cara y costeletas
+                3: 'object-[70%_25%]', // Etiquetado de piezas
+              }
+
+              return (
+                <div
+                  key={foto.id || idx}
+                  data-protect-img
+                  className={`relative overflow-hidden border border-(--gold)/20 rounded-sm bg-(--wine)/30 aspect-3/4 select-none ${
+                    idx % 2 === 1 ? 'translate-y-6' : ''
                   }`}
-                />
-              </div>
-            ))}
+                >
+                  <img
+                    src={foto.url}
+                    alt={foto.title || 'Historia Milione'}
+                    draggable={false}
+                    className={`w-full h-full object-cover pointer-events-none select-none ${
+                      historiaPositionClasses[idx] ?? 'object-center'
+                    }`}
+                  />
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -180,11 +185,13 @@ export default async function HomePage() {
           <div>
             <h2 className="font-serif text-4xl mb-8 text-(--gold)">Encontranos</h2>
             <div className="flex flex-col gap-8">
-              <a 
+              <TrackedLink 
                 href="https://www.google.com/maps?cid=3070425639742530831" 
                 target="_blank" 
                 rel="noreferrer" 
                 className="flex items-start gap-4 hover:text-(--gold) transition-colors group"
+                trackAction="maps"
+                trackLocation="contacto"
               >
                 <MapPin className="text-(--gold) shrink-0 mt-1 h-6 w-6" />
                 <div>
@@ -193,11 +200,13 @@ export default async function HomePage() {
                   </strong>
                   <span className="text-(--text-soft)">Santa Fe 99, Chacabuco<br/>Buenos Aires, Argentina</span>
                 </div>
-              </a>
+              </TrackedLink>
 
-              <a 
+              <TrackedLink 
                 href="tel:+542352471745" 
                 className="flex items-start gap-4 hover:text-(--gold) transition-colors group"
+                trackAction="telefono"
+                trackLocation="contacto"
               >
                 <Phone className="text-(--gold) shrink-0 mt-1 h-6 w-6" />
                 <div>
@@ -206,7 +215,7 @@ export default async function HomePage() {
                   </strong>
                   <span className="text-(--text-soft)">+54 2352 47-1745</span>
                 </div>
-              </a>
+              </TrackedLink>
 
               <div className="flex items-start gap-4">
                 <Clock className="text-(--gold) shrink-0 mt-1 h-6 w-6" />
@@ -226,31 +235,35 @@ export default async function HomePage() {
                   Seguinos en redes
                 </strong>
                 <div className="flex flex-wrap items-center gap-4">
-                  <a
+                  <TrackedLink
                     href="https://www.instagram.com/chacinadosmilione/"
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Instagram de Chacinados Milione"
                     className="flex items-center gap-2 border border-(--gold)/30 px-4 py-2 rounded-sm text-(--cream) hover:border-(--gold) hover:text-(--gold) transition-colors text-xs uppercase tracking-wider"
+                    trackAction="instagram"
+                    trackLocation="contacto"
                   >
                     <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                     </svg>
                     <span>Instagram</span>
-                  </a>
+                  </TrackedLink>
 
-                  <a
+                  <TrackedLink
                     href="https://www.facebook.com/p/Chacinados-Milione-100057484666338/"
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Facebook de Chacinados Milione"
                     className="flex items-center gap-2 border border-(--gold)/30 px-4 py-2 rounded-sm text-(--cream) hover:border-(--gold) hover:text-(--gold) transition-colors text-xs uppercase tracking-wider"
+                    trackAction="facebook"
+                    trackLocation="contacto"
                   >
                     <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
                     </svg>
                     <span>Facebook</span>
-                  </a>
+                  </TrackedLink>
                 </div>
               </div>
             </div>
@@ -272,12 +285,14 @@ export default async function HomePage() {
 
         <footer className="border-t border-(--gold)/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-(--text-soft)">
           <div data-protect-img className="flex flex-wrap items-center justify-center md:justify-start gap-3 select-none">
-            <a
+            <TrackedLink
               href="https://feditec.com"
               target="_blank"
               rel="noreferrer"
               aria-label="Ir al sitio web de FEDITEC"
               className="inline-flex items-center hover:opacity-90 transition-opacity"
+              trackAction="feditec"
+              trackLocation="footer-logo"
             >
               <img
                 src="/images/logo-feditec.png"
@@ -285,18 +300,20 @@ export default async function HomePage() {
                 draggable={false}
                 className="h-6 w-auto object-contain pointer-events-none select-none"
               />
-            </a>
+            </TrackedLink>
             <span className="text-(--gold)/40">|</span>
             <span>
               Diseño, infraestructura y soporte tecnológico gestionados por{' '}
-              <a
+              <TrackedLink
                 href="https://feditec.com"
                 target="_blank"
                 rel="noreferrer"
                 className="text-[#f58220] font-semibold tracking-wide hover:underline"
+                trackAction="feditec"
+                trackLocation="footer-texto"
               >
                 FEDITEC
-              </a>
+              </TrackedLink>
             </span>
           </div>
 

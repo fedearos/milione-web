@@ -4,6 +4,8 @@ import { MessageCircle } from 'lucide-react'
 import Navbar from '@/components/navbar'
 import { ImageGuard } from '@/components/ImageGuard'
 import './globals.css'
+import { GoogleAnalytics } from '@next/third-parties/google'
+import { TrackedLink } from '@/components/TrackedLink'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' })
@@ -96,7 +98,7 @@ const jsonLd = {
   ],
   sameAs: [
     'https://www.instagram.com/chacinadosmilione/',
-    'https://www.facebook.com/chacinadosmilione/',
+    'https://www.facebook.com/p/Chacinados-Milione-100057484666338/',
   ],
 }
 
@@ -115,16 +117,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
 
-        <a 
-          className="whatsapp-float" 
-          href="https://wa.me/5492352469120?text=Hola%2C%20Vengo%20de%20la%20web%20y%20quiero%20hacer%20una%20consulta" 
-          target="_blank" 
-          rel="noreferrer" 
+        <TrackedLink
+          className="whatsapp-float"
+          href="https://wa.me/5492352469120?text=Hola%2C%20Vengo%20de%20la%20web%20y%20quiero%20hacer%20una%20consulta"
+          target="_blank"
+          rel="noreferrer"
           aria-label="Consultar por WhatsApp"
+          trackAction="whatsapp"
+          trackLocation="boton-flotante"
         >
           <MessageCircle aria-hidden="true" />
           <span>Consultas<br />y pedidos</span>
-        </a>
+        </TrackedLink>
+        
+        
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        )}
+
       </body>
     </html>
   )
